@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const mongoose = require("mongoose");
+const path = require("path");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
@@ -11,10 +12,17 @@ const { notFound, errorHandler } = require("./middleware/errorHandler");
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
-  credentials: true,
-}));
+if (process.env.CLIENT_URL) {
+  app.use(cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  }));
+} else if (process.env.NODE_ENV !== "production") {
+  app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }));
+}
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
@@ -23,6 +31,15 @@ app.get("/api/health", (_req, res) => {
 });
 app.use("/api/auth", authRoutes);
 app.use("/api/listings", listingRoutes);
+
+const clientDistPath = path.resolve(__dirname, "../../client/dist");
+app.use(express.static(clientDistPath));
+app.get(/^(?!\/api(?:\/|$)).*/, (_req, res, next) => {
+  res.sendFile(path.join(clientDistPath, "index.html"), (error) => {
+    if (error) next(error);
+  });
+});
+
 app.use(notFound);
 app.use(errorHandler);
 
