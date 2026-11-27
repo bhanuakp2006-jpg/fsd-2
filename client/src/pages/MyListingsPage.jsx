@@ -49,7 +49,7 @@ export default function MyListingsPage() {
 
   return (
     <main className="page-shell collection-page">
-      <div className="collection-heading"><div><span className="eyebrow">YOUR LITTLE CORNER OF CAMPUS</span><h1>My listings.</h1><p>Keep an eye on the good things you've put out there.</p></div><Link className="button" to="/listings/new">＋ Post an item</Link></div>
+      <div className="collection-heading"><div><h1>My listings</h1><p>Manage items you have posted.</p></div><Link className="button" to="/listings/new">Post an item</Link></div>
       {error && <p className="form-error" role="alert">{error}</p>}
       {loading ? <Loading label="Finding your listings..." /> : listings.length ? (
         <div className="listing-grid">
@@ -60,7 +60,7 @@ export default function MyListingsPage() {
             </div>
           ))}
         </div>
-      ) : <div className="state-card empty-state"><span className="empty-illustration">✳</span><h3>Your listings live here.</h3><p>Got something a fellow student might love? Put it up for sale.</p><Link className="button" to="/listings/new">Post your first item →</Link></div>}
+      ) : <div className="state-card empty-state"><h3>You have no listings</h3><p>Post an item for other students to see.</p><Link className="button" to="/listings/new">Post an item</Link></div>}
     </main>
   );
 }

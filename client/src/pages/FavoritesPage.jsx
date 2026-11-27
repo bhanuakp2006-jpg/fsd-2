@@ -24,11 +24,11 @@ export default function FavoritesPage() {
 
   return (
     <main className="page-shell collection-page">
-      <div className="collection-heading"><div><span className="eyebrow">THE ONES YOU'RE THINKING ABOUT</span><h1>Saved finds.</h1><p>A little shortlist of things you like.</p></div></div>
+      <div className="collection-heading"><div><h1>Saved listings</h1><p>Items you have saved for later.</p></div></div>
       {error && <p className="form-error" role="alert">{error}</p>}
       {loading ? <Loading label="Gathering your saved finds..." /> : listings.length ? (
         <div className="listing-grid">{listings.map((listing) => <ListingCard key={listing._id} listing={listing} user={user} isFavorite onFavoriteChange={removeFavorite} />)}</div>
-      ) : <div className="state-card empty-state"><span className="empty-illustration">♡</span><h3>Save a spot for a good find.</h3><p>Tap the little heart on anything you like, and it'll be waiting here.</p><Link className="button" to="/">Explore the marketplace →</Link></div>}
+      ) : <div className="state-card empty-state"><h3>No saved listings</h3><p>Save an item to find it here later.</p><Link className="button" to="/">Browse listings</Link></div>}
     </main>
   );
 }

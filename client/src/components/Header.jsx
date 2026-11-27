@@ -33,10 +33,9 @@ export default function Header() {
             <span>campus<span className="brand-light">cart</span></span>
           </Link>
           <form className="header-search" onSubmit={submitSearch}>
-            <span aria-hidden="true">⌕</span>
             <input
               aria-label="Search listings"
-              placeholder="Find something on campus..."
+              placeholder="Search listings..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
@@ -48,18 +47,18 @@ export default function Header() {
                 <Link className="nav-link" to="/my-listings">My listings</Link>
                 <Link className="nav-link" to="/favorites">Saved</Link>
                 <button className="nav-link nav-button" onClick={handleSignOut}>Sign out</button>
-                <Link className="button button-small" to="/listings/new">＋ Post an item</Link>
+                <Link className="button button-small" to="/listings/new">Post an item</Link>
               </>
             ) : (
               <>
                 <Link className="nav-link" to="/signin">Sign in</Link>
-                <Link className="button button-small" to="/listings/new">＋ Post an item</Link>
+                <Link className="button button-small" to="/listings/new">Post an item</Link>
               </>
             )}
           </nav>
         </div>
       </header>
-      {(error || startupError) && <div className="header-error" role="alert">{error || `Could not check your sign-in: ${startupError}`}</div>}
+      {(error || startupError) && <div className="header-error" role="alert">{error || startupError}</div>}
     </>
   );
 }
